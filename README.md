@@ -15,16 +15,16 @@ In addition to all this I'm also starting to use Vim as my code editor so I'm al
 Tasks are stored in a local JSON file (`tareas.json`) in the same directory as the script.
 
 Flow of a command:
-1. `argparse` parses the subcvommand and its arguments
-2. `cargar()` reads `tareas.json` (or retuns an empty list if it doesn't exist yet).
+1. `argparse` parses the subcommand and its arguments
+2. `cargar()` reads `tareas.json` (or returns an empty list if it doesn't exist yet).
 3. The matching `cmd_*` function runs the logic.
-4. `guardar()` writes the updated list back to `tareas_json`
+4. `guardar()` writes the updated list back to `tareas.json`
 
 Each task is a JSON onject:
 
 ```json
 {
-   "nombre": "X"
+   "nombre": "X",
    "completada": false
 }
 ```
@@ -55,14 +55,14 @@ Not implemented yet. Planned with `pytest`.
 ## What I learned 
 - How `argparse` subparsers work and how `dest` names chosen command.
 - The difference between positional arguments and optional ones.
-- Using `type=int` for validation and `choices`for restricted values.
+- Using `type=int` for validation and `choices` for restricted values.
 - Separating parsing from logic.
 - Basic file handling with `json` and `encoding="utf-8"`.
 
 ## Future improvements
-- `--deadline`optional argument for `add`.
-- `tasks`command (only pending tasks)
+- `--deadline` optional argument for `add`.
+- `tasks` command (only pending tasks)
 - `delete`command
 - Show `[x]`/`[ ]`status in `list`
-- Unit tests wit`pytest`
+- Unit tests with `pytest`
 
