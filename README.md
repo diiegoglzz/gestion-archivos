@@ -27,3 +27,42 @@ Each task is a JSON onject:
    "nombre": "X"
    "completada": false
 }
+```
+
+## Implementation
+- `argparse` with `add_subparsers` handles `list`, `add` and `complete`.
+- `complete` takes a positional `indice` with `type=int`, so `argparse` rejects non-integer input before the logic runs.
+- Out-of-range indices are caught with `try/except IndexError` in `cmd_complete`.
+- Functions `cmd_list`, `cmd_add`, `cmd_complete` are kept separate.
+
+## Features
+- Add tasks: `python command-line.py add "X"`
+- List tasks: `python command-line.py list`
+- Complete a task: `python command-line.py complete 1`
+- Persistent storage in JSON
+
+## How to run
+Requirements: Python 3
+```bash
+python command-line.py list
+python command-line.py add "x"
+python command-line.py complete 1
+```
+
+## Tests
+Not implemented yet. Planned with `pytest`.
+
+## What I learned 
+- How `argparse` subparsers work and how `dest` names chosen command.
+- The difference between positional arguments and optional ones.
+- Using `type=int` for validation and `choices`for restricted values.
+- Separating parsing from logic.
+- Basic file handling with `json` and `encoding="utf-8"`.
+
+## Future improvements
+- `--deadline`optional argument for `add`.
+- `tasks`command (only pending tasks)
+- `delete`command
+- Show `[x]`/`[ ]`status in `list`
+- Unit tests wit`pytest`
+
